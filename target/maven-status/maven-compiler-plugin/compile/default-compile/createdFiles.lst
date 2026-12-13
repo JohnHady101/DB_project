@@ -1,0 +1,7 @@
+com\team84\lost_and_found_db\entity\ReportId.class
+com\team84\lost_and_found_db\entity\Item.class
+com\team84\lost_and_found_db\entity\Location.class
+com\team84\lost_and_found_db\Lost_and_found_db.class
+com\team84\lost_and_found_db\entity\Claim.class
+com\team84\lost_and_found_db\entity\Report.class
+com\team84\lost_and_found_db\entity\User.class
