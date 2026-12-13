@@ -2,6 +2,7 @@ package com.team84.lost_and_found_db.entity;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.Check;
+import org.hibernate.annotations.ColumnDefault;
 import java.time.LocalDate;
 
 @Entity
@@ -22,6 +23,7 @@ public class Report {
     @JoinColumn(name = "item_id", nullable = false)
     private Item item;
 
+    @ColumnDefault("CURRENT_DATE")
     @Column(name = "report_date", nullable = false)
     private LocalDate reportDate = LocalDate.now();
 
@@ -36,6 +38,14 @@ public class Report {
 
     public ReportId getId() { return id; }
     public void setId(ReportId id) { this.id = id; }
+
+    public String getReportType() { return (id != null) ? id.getReportType() : null; }
+    public void setReportType(String reportType) {
+        if (id == null) {
+            id = new ReportId();
+        }
+        id.setReportType(reportType);
+    }
 
     public User getUser() { return user; }
     public void setUser(User user) { this.user = user; }

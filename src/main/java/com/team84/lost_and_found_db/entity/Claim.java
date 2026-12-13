@@ -2,6 +2,7 @@ package com.team84.lost_and_found_db.entity;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.Check;
+import org.hibernate.annotations.ColumnDefault;
 import java.time.LocalDate;
 
 @Entity
@@ -26,9 +27,11 @@ public class Claim {
     @JoinColumn(name = "delivery_location_id", nullable = false)
     private Location deliveryLocation;
 
+    @ColumnDefault("CURRENT_DATE")
     @Column(name = "claim_date", nullable = false)
     private LocalDate claimDate = LocalDate.now();
 
+    @ColumnDefault("'pending'")
     @Column(name = "status", length = 20, nullable = false)
     private String status = "pending";
 

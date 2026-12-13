@@ -2,6 +2,9 @@ package com.team84.lost_and_found_db.entity;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.Check;
+import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,9 +22,11 @@ public class Item {
     @Column(name = "type", length = 50, nullable = false)
     private String type;
 
+    @JdbcTypeCode(SqlTypes.ARRAY)
     @Column(name = "color", columnDefinition = "varchar(30)[]")
     private String[] color;
 
+    @ColumnDefault("'open'")
     @Column(name = "status", length = 20, nullable = false)
     private String status = "open";
 
